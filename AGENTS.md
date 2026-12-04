@@ -149,11 +149,13 @@ Benchmark subjects live in `benchmarks/` and cover the traits that do pure compu
 GitHub Actions workflows test across:
 
 - Operating systems: `ubuntu-latest` and `windows-latest`
-- PHP versions: 8.3, 8.4, 8.5
+- PHP versions: 8.3, 8.4, 8.5, 8.6
 - Symfony majors: 6, 7, 8
 - Dependency preferences: `normal` and `lowest`
 
-Symfony 8 requires PHP 8.4, so it is excluded on PHP 8.3, which leaves 16 legs per operating system and 32 in total. Each job name ends with its runner, for example `PHP 8.4, Symfony 8, Deps normal, windows-latest`, and every step runs in bash, which is Git Bash on Windows. `.github/scripts/symfony-constraint.php` turns a leg's major and preference into the version to install by reading the constraint the Symfony packages share in `composer.json`, so the workflow names no Symfony version itself. A `lowest` leg pins the floor of its major and resolves the rest of the tree at its floor too, which covers the PHPUnit 11.4 end of the range; a `normal` leg installs the major's constraint and lets Composer resolve the newest release it allows. `Check the installed Symfony version` fails a leg whose resolved version does not match what was asked for, and the resolver fails a leg naming a major the constraint no longer covers. Linting, the coverage threshold and the Codecov uploads run on `PHP 8.4, Symfony 8, Deps normal, ubuntu-latest` only, selected by the job-level `CI_PRIMARY_LEG` variable. Tests that need POSIX utilities skip themselves on Windows.
+Symfony 8 requires PHP 8.4, so it is excluded on PHP 8.3, which leaves 22 legs per operating system and 44 in total. Each job name ends with its runner, for example `PHP 8.4, Symfony 8, Deps normal, windows-latest`, and every step runs in bash, which is Git Bash on Windows. `.github/scripts/symfony-constraint.php` turns a leg's major and preference into the version to install by reading the constraint the Symfony packages share in `composer.json`, so the workflow names no Symfony version itself. A `lowest` leg pins the floor of its major and resolves the rest of the tree at its floor too, which covers the PHPUnit 11.4 end of the range; a `normal` leg installs the major's constraint and lets Composer resolve the newest release it allows. `Check the installed Symfony version` fails a leg whose resolved version does not match what was asked for, and the resolver fails a leg naming a major the constraint no longer covers. Linting, the coverage threshold and the Codecov uploads run on `PHP 8.4, Symfony 8, Deps normal, ubuntu-latest` only, selected by the job-level `CI_PRIMARY_LEG` variable. Tests that need POSIX utilities skip themselves on Windows.
+
+Every workflow starts from `permissions: {}` and grants each job only the permissions it needs, so give a new job its own `permissions` block. Composer installs in CI run with `--no-scripts`, so call any Composer script a step needs explicitly. The `config.policy.cooldown` setting in `composer.json` holds back releases younger than 7 days, which needs Composer 2.11 or later.
 
 Key workflows:
 
@@ -161,6 +163,16 @@ Key workflows:
 - `.github/workflows/benchmark-php.yml` - PHPBench. On a pull request it checks out the base and head revisions into `base/` and `head/`, measures both with one toolchain on one runner, and fails when a subject gets slower by more than 15%. On a push to `main` it measures the merged revision alone and replaces the table on the `Performance benchmarks` issue when one is open. Nothing is stored between runs, so there is no baseline to refresh.
 - `.github/workflows/draft-release-notes.yml` - release notes drafting
 - `.github/workflows/assign-author.yml` - PR author auto-assign
+- `.github/workflows/audit.yml` - security audit, see below
+- `.github/workflows/update-dependencies.yml` - runs Renovate on demand; needs the `RENOVATE_TOKEN` repository secret
+
+## Releasing
+
+`RELEASING.md` describes how to release the project: where a release starts, what it publishes and the checks that confirm it worked. When asked to release a version, follow it. Update it in the same change as any release workflow.
+
+## Security audit
+
+`.github/workflows/audit.yml` runs OpenSSF Scorecard, CodeQL and Semgrep on the PHP code. The results appear under **Security > Code scanning** in the GitHub repository. `SECURITY.md` describes how to report a vulnerability.
 
 ## Git Workflow
 
@@ -227,3 +239,17 @@ invoke it:
 
 The skill directory is fetched on demand and is git-ignored - it is not
 committed to the project.
+
+## Configure the GitHub repository
+
+When you are asked to configure the project's GitHub repository (settings,
+labels or branch protection), run the following command in the project root:
+
+```bash
+curl -fsSL https://getscaffold.dev/install.sh | bash -s -- github
+```
+
+It needs GitHub CLI (`gh`) and a token in `SCAFFOLD_GITHUB_TOKEN`; it never
+uses the logged-in `gh` account. It leaves the project files untouched. Add
+`--dry-run` to print the changes without making them, and run with `--help`
+for the section options.
