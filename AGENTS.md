@@ -164,7 +164,6 @@ Key workflows:
 - `.github/workflows/draft-release-notes.yml` - release notes drafting
 - `.github/workflows/assign-author.yml` - PR author auto-assign
 - `.github/workflows/audit.yml` - security audit, see below
-- `.github/workflows/update-dependencies.yml` - runs Renovate on demand; needs the `RENOVATE_TOKEN` repository secret
 
 ## Releasing
 
