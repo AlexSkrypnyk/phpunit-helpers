@@ -19,11 +19,12 @@ A release of this project starts on the repository's **Releases** page. Publishi
 To release a version:
 
 1. On the **Releases** page, click **Edit** on the draft release. Without a draft, click **Draft a new release**.
-2. Set the target to `main` and the tag to the new version, such as `1.2.3`.
-3. Optional: Edit the release notes.
-4. Click **Publish release**. GitHub creates the tag.
-5. Confirm that the release page shows the release as immutable.
-6. Confirm that the new version appears on the [Packagist page](https://packagist.org/packages/alexskrypnyk/phpunit-helpers).
+2. Set the target to `main`. Keep the drafted tag, or set it to another version, such as `1.2.3`.
+3. If you changed the tag, set the release title to the same version. In the notes, replace the drafted version at the end of the **Full Changelog** link.
+4. Optional: Edit the release notes.
+5. Click **Publish release**. GitHub creates the tag.
+6. Confirm that the release page shows the release as immutable.
+7. Confirm that the new version appears on the [Packagist page](https://packagist.org/packages/alexskrypnyk/phpunit-helpers).
 
 ## Change the release process
 
