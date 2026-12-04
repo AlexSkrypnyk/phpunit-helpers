@@ -172,7 +172,7 @@ Key workflows:
 
 ## Security audit
 
-`.github/workflows/audit.yml` runs OpenSSF Scorecard, CodeQL and Semgrep on the PHP code. The results appear under **Security > Code scanning** in the GitHub repository. `SECURITY.md` describes how to report a vulnerability.
+`.github/workflows/audit.yml` runs 3 scans: OpenSSF Scorecard checks the repository's security practices, CodeQL scans the GitHub Actions workflows and Semgrep scans the PHP code. The results appear under **Security > Code scanning** in the GitHub repository. `SECURITY.md` describes how to report a vulnerability.
 
 ## Git Workflow
 
@@ -246,8 +246,11 @@ When you are asked to configure the project's GitHub repository (settings,
 labels or branch protection), run the following command in the project root:
 
 ```bash
-curl -fsSL https://getscaffold.dev/install.sh | bash -s -- github
+curl -fsSL https://getscaffold.dev/install.sh | bash -s -- github --no-github-labels-prune
 ```
+
+`--no-github-labels-prune` keeps the repository's own labels, such as `A1`, which
+the command otherwise deletes.
 
 It needs GitHub CLI (`gh`) and a token in `SCAFFOLD_GITHUB_TOKEN`; it never
 uses the logged-in `gh` account. It leaves the project files untouched. Add
