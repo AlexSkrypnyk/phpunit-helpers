@@ -24,6 +24,7 @@
         "symfony/process": "^6.4 || ^7.2 || ^8.0"
     },
     "require-dev": {
+        "composer": ">=2.11.0",
         "dealerdirect/phpcodesniffer-composer-installer": "^1.2.1",
         "drevops/phpcs-standard": "^0.7",
         "drupal/coder": "^9.0.1",
@@ -64,6 +65,9 @@
             },
             "abandoned": {
                 "audit": "report"
+            },
+            "cooldown": {
+                "period": "7 days"
             }
         },
         "sort-packages": true
