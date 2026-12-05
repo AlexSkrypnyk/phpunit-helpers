@@ -242,7 +242,9 @@ committed to the project.
 ## Configure the GitHub repository
 
 When you are asked to configure the project's GitHub repository (settings,
-labels or branch protection), run the following command in the project root:
+labels or branch protection), wait until every CI workflow on `main` finishes,
+because the command reads the required checks from that run. Then run the
+following command in the project root:
 
 ```bash
 curl -fsSL https://getscaffold.dev/install.sh | bash -s -- github --no-github-labels-prune

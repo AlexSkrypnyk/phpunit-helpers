@@ -75,6 +75,6 @@ Continuous integration runs the test suite on Ubuntu and Windows, in 22 legs per
 - Symfony 6, 7 and 8
 - The newest and the lowest dependencies
 
-The version each leg installs comes from the constraint in `composer.json` through `.github/scripts/symfony-constraint.php`, so the workflow itself names no Symfony version. Linting runs on the Ubuntu leg with PHP 8.4, Symfony 8 and the newest dependencies. Tests that need POSIX utilities skip themselves on Windows. The `Audit` workflow also scans each pull request with CodeQL and Semgrep. Make sure `composer lint` and `composer test` pass locally before you open a pull request.
+The version each leg installs comes from the constraint in `composer.json` through `.github/scripts/symfony-constraint.php`, so the workflow itself names no Symfony version. Linting runs on the Ubuntu leg with PHP 8.4, Symfony 8 and the newest dependencies. Tests that need POSIX utilities skip themselves on Windows. The `Audit` workflow also scans each pull request against `main` or a `feature/**` branch with CodeQL and Semgrep. Make sure `composer lint` and `composer test` pass locally before you open a pull request.
 
 To report a security issue, follow [`SECURITY.md`](SECURITY.md) instead of opening a pull request.

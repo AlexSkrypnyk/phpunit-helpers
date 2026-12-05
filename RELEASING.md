@@ -18,7 +18,7 @@ A release of this project starts on the repository's **Releases** page. Publishi
 
 To release a version:
 
-1. On the **Releases** page, click **Edit** on the draft release. Without a draft, click **Draft a new release**.
+1. On the **Releases** page, click **Edit** on the draft release. If there's no draft, open the latest `Draft release notes` run for `main` on the **Actions** tab, click **Re-run all jobs** and edit the draft it creates.
 2. Set the target to `main`. Keep the drafted tag, or set it to another version, such as `1.2.3`.
 3. If you changed the tag, set the release title to the same version. In the notes, replace the drafted version at the end of the **Full Changelog** link.
 4. Optional: Edit the release notes.
