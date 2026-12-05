@@ -5,7 +5,7 @@ Thank you for considering a contribution to this project. This guide covers sett
 ## Requirements
 
 - PHP 8.3 or newer
-- Composer 2.11 or newer
+- Composer
 
 ## Setup
 
