@@ -14,6 +14,10 @@
 ![GitHub release (latest by date)](https://img.shields.io/github/v/release/AlexSkrypnyk/phpunit-helpers)
 ![LICENSE](https://img.shields.io/github/license/AlexSkrypnyk/phpunit-helpers)
 ![Renovate](https://img.shields.io/badge/renovate-enabled-green?logo=renovatebot)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/AlexSkrypnyk/phpunit-helpers/badge)](https://scorecard.dev/viewer/?uri=github.com/AlexSkrypnyk/phpunit-helpers)
+<!-- To show the OpenSSF Best Practices badge, register the project at https://www.bestpractices.dev, replace PROJECT_ID with its ID and move the badge out of this comment.
+[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/PROJECT_ID/badge)](https://www.bestpractices.dev/projects/PROJECT_ID)
+-->
 
 </div>
 
@@ -805,11 +809,27 @@ Every trait declares `@mixin \PHPUnit\Framework\TestCase`, so it must be used in
 
 ## 🤝 Contributing
 
-See [`CONTRIBUTING.md`](CONTRIBUTING.md) for local development setup and the linting and testing commands.
+[`CONTRIBUTING.md`](CONTRIBUTING.md) lists the commands that install the dependencies and run the linters, tests and benchmarks. [`RELEASING.md`](RELEASING.md) lists the steps to release a version.
+
+## 🔒 Security
+
+To report a vulnerability privately, follow [`SECURITY.md`](SECURITY.md). It also lists the versions that get security fixes.
+
+## ⚙️ Configure the GitHub repository
+
+To apply the Scaffold repository settings, labels, security settings and rulesets to this project's GitHub repository, wait until every CI workflow on `main` finishes. The command reads the required checks from that run. Then run the following command in the project's root directory:
+
+```bash
+curl -fsSL https://getscaffold.dev/install.sh | bash -s -- github --no-github-labels-prune
+```
+
+The `--no-github-labels-prune` option keeps the repository's own labels, which the command otherwise deletes. The command needs [GitHub CLI](https://cli.github.com) and a GitHub token in `SCAFFOLD_GITHUB_TOKEN`. The [GitHub repository setup](https://getscaffold.dev/github) page lists the permissions the token needs.
+
+After the repository is configured, follow [Harden your project](https://getscaffold.dev/harden) for the security steps that only the project's owner can take, such as earning the OpenSSF Best Practices badge.
 
 ## 🔄 Updating
 
-To pull the latest infrastructure from the template into this project, ask Claude Code to "update scaffold" - see [`AGENTS.md`](AGENTS.md) for details.
+To pull the latest infrastructure from the Scaffold template into this project, ask Claude Code to "update scaffold". Claude Code follows the instructions in [`AGENTS.md`](AGENTS.md).
 
 ---
 _This repository was created using the [Scaffold](https://getscaffold.dev/) project template_

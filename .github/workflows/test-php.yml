@@ -9,15 +9,8 @@ on:
       - main
       - 'feature/**'
   workflow_dispatch:
-    inputs:
-      enable_terminal:
-        type: boolean
-        description: 'Enable terminal session.'
-        required: false
-        default: false
 
-permissions:
-  contents: read
+permissions: {}
 
 jobs:
   test-php:
@@ -40,7 +33,7 @@ jobs:
       fail-fast: false
       matrix:
         os: ['ubuntu-latest', 'windows-latest']
-        php-versions: ['8.3', '8.4', '8.5']
+        php-versions: ['8.3', '8.4', '8.5', '8.6']
         symfony: ['6', '7', '8']
         deps: ['normal', 'lowest']
         exclude:
@@ -49,6 +42,10 @@ jobs:
             symfony: '8'
 
     steps:
+      - name: Keep LF line endings on Windows
+        if: runner.os == 'Windows'
+        run: git config --global core.autocrlf false
+
       - name: Checkout code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
@@ -71,7 +68,7 @@ jobs:
         run: php .github/scripts/symfony-constraint.php --major=${{ matrix.symfony }} --deps=${{ matrix.deps }} >> "$GITHUB_ENV"
 
       - name: Install dependencies
-        run: composer update --with "symfony/console:${SYMFONY_VERSION}" --with "symfony/filesystem:${SYMFONY_VERSION}" --with "symfony/finder:${SYMFONY_VERSION}" --with "symfony/process:${SYMFONY_VERSION}" ${{ matrix.deps == 'lowest' && '--prefer-lowest --prefer-stable' || '' }} ${{ matrix.php-versions == '8.5' && '--ignore-platform-reqs' || '' }}
+        run: composer update --no-scripts --with "symfony/console:${SYMFONY_VERSION}" --with "symfony/filesystem:${SYMFONY_VERSION}" --with "symfony/finder:${SYMFONY_VERSION}" --with "symfony/process:${SYMFONY_VERSION}" ${{ matrix.deps == 'lowest' && '--prefer-lowest --prefer-stable' || '' }} ${{ (matrix.php-versions == '8.5' || matrix.php-versions == '8.6') && '--ignore-platform-req=php+' || '' }}
 
       - name: Validate composer.json
         run: |
@@ -114,9 +111,12 @@ jobs:
 
       - name: Post coverage summary as PR comment
         if: env.CI_PRIMARY_LEG == 'true' && github.event_name == 'pull_request'
-        uses: marocchino/sticky-pull-request-comment@70d2764d1a7d5d9560b100cbea0077fc8f633987 # v3
+        uses: marocchino/sticky-pull-request-comment@5770ad5eb8f42dd2c4f34da00c94c5381e49af88 # v3
         with:
+          header: coverage-php
           message: |
+            **PHP code coverage**
+
             ```
             ${{ env.COVERAGE_CONTENT }}
             ```
@@ -149,8 +149,3 @@ jobs:
           fail_ci_if_error: true
         env:
           CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
-
-      - name: Setup tmate session
-        if: ${{ !cancelled() && github.event.inputs.enable_terminal }}
-        uses: mxschmitt/action-tmate@35b54afac29c97fb54faba5b513f8fbd1882f113 # v3
-        timeout-minutes: 30
