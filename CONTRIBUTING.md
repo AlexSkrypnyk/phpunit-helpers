@@ -78,3 +78,23 @@ Continuous integration runs the test suite on Ubuntu and Windows, in 22 legs per
 The version each leg installs comes from the constraint in `composer.json` through `.github/scripts/symfony-constraint.php`, so the workflow itself names no Symfony version. Linting runs on the Ubuntu leg with PHP 8.4, Symfony 8 and the newest dependencies. Tests that need POSIX utilities skip themselves on Windows. The `Audit` workflow also scans each pull request against `main` or a `feature/**` branch with CodeQL and Semgrep. Make sure `composer lint` and `composer test` pass locally before you open a pull request.
 
 To report a security issue, follow [`SECURITY.md`](SECURITY.md) instead of opening a pull request.
+
+## Maintain the project
+
+Only the project's maintainers need the steps in this section.
+
+### Update from the template
+
+To pull the latest infrastructure from the Scaffold template into this project, ask Claude Code to "update scaffold". Claude Code follows the instructions in [`AGENTS.md`](AGENTS.md).
+
+### Configure the GitHub repository
+
+To apply the Scaffold repository settings, labels, security settings and rulesets to this project's GitHub repository, wait until every CI workflow on `main` finishes. The command reads the required checks from that run. Then run the following command in the project's root directory:
+
+```bash
+curl -fsSL https://getscaffold.dev/install.sh | bash -s -- github --no-github-labels-prune
+```
+
+The `--no-github-labels-prune` option keeps the repository's own labels, which the command otherwise deletes. The command needs [GitHub CLI](https://cli.github.com) and a GitHub token in `SCAFFOLD_GITHUB_TOKEN`. The [GitHub repository setup](https://getscaffold.dev/github) page lists the permissions the token needs.
+
+After the repository is configured, follow [Harden your project](https://getscaffold.dev/harden) for the security steps that only the project's owner can take, such as earning the OpenSSF Best Practices badge.
