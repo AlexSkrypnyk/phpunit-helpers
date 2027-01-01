@@ -1239,8 +1239,7 @@ EOL;
       $test_script = sprintf('
 <?php
 require_once "%s/vendor/autoload.php";
-use AlexSkrypnyk\PhpunitHelpers\Tests\Fixtures\StreamCaptureFilter;
-use AlexSkrypnyk\PhpunitHelpers\Traits\ProcessTrait;
+use %s;
 
 class TestClass {
   use ProcessTrait;
@@ -1254,7 +1253,7 @@ class TestClass {
 $test = new TestClass();
 $test->enableStreamingWithDimming();
 $test->processRun("echo", ["test output"]);
-', getcwd());
+', getcwd(), ProcessTrait::class);
 
       file_put_contents($temp_file . '.php', $test_script);
       $output = shell_exec('php ' . escapeshellarg($temp_file . '.php'));
@@ -1282,8 +1281,7 @@ $test->processRun("echo", ["test output"]);
       $test_script = sprintf('
 <?php
 require_once "%s/vendor/autoload.php";
-use AlexSkrypnyk\PhpunitHelpers\Tests\Fixtures\StreamCaptureFilter;
-use AlexSkrypnyk\PhpunitHelpers\Traits\ProcessTrait;
+use %s;
 
 class TestClass {
   use ProcessTrait;
@@ -1297,7 +1295,7 @@ class TestClass {
 $test = new TestClass();
 $test->enableStreamingWithoutDimming();
 $test->processRun("echo", ["test output"]);
-', getcwd());
+', getcwd(), ProcessTrait::class);
 
       file_put_contents($temp_file . '.php', $test_script);
       $output = shell_exec('php ' . escapeshellarg($temp_file . '.php'));
